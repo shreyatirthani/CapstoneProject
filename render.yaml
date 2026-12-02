@@ -1,0 +1,19 @@
+# Render Blueprint for the SafeBank Banking Support Agent (FastAPI + Uvicorn).
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: safebank-banking-support
+    runtime: python
+    plan: free                 # if omitted, Render uses the paid "starter" plan
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION    # Render's default is newer than the tested 3.12
+        value: 3.12.8
+      - key: OPENAI_API_KEY    # secret: Render prompts for this value on first deploy
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: EMBEDDING_PROVIDER  # "openai" fits 512 MB RAM; "huggingface" needs a larger plan
+        value: openai
