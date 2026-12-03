@@ -15,5 +15,5 @@ services:
         sync: false
       - key: OPENAI_MODEL
         value: gpt-4o-mini
-      - key: EMBEDDING_PROVIDER  # "openai" fits 512 MB RAM; "huggingface" needs a larger plan
-        value: openai
+      - key: OPENAI_EMBEDDING_MODEL
+        value: text-embedding-3-small

@@ -218,18 +218,13 @@ _STATE = {"llm": None, "vector_store": None, "agents": {}}
 
 
 def _build_embeddings():
-    """EMBEDDING_PROVIDER=huggingface (notebook default) or openai (light, for 512 MB hosts)."""
-    provider = os.getenv("EMBEDDING_PROVIDER", "huggingface").strip().lower()
-    if provider == "openai":
-        from langchain_openai import OpenAIEmbeddings
+    """OpenAI embeddings only (light: no torch / sentence-transformers, fits 512 MB hosts)."""
+    from langchain_openai import OpenAIEmbeddings
 
-        return OpenAIEmbeddings(
-            model=os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),
-            api_key=os.getenv("OPENAI_API_KEY"),
-        )
-    from langchain_huggingface import HuggingFaceEmbeddings  # needs the optional HF packages
-
-    return HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    return OpenAIEmbeddings(
+        model=os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),
+        api_key=os.getenv("OPENAI_API_KEY"),
+    )
 
 
 def _get_llm():
