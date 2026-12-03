@@ -290,6 +290,10 @@ def warmup():
             _get_agent(style)
         logger.info("agent_ready")
         return True
+    except ImportError as exc:
+        # Import errors only name packages/symbols (never user data), so the text is safe to log.
+        logger.error("warmup_failed error_type=%s detail=%s", type(exc).__name__, exc)
+        return False
     except Exception as exc:  # noqa: BLE001 - do not log message text (may contain data)
         logger.error("warmup_failed error_type=%s", type(exc).__name__)
         return False
